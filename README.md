@@ -1,5 +1,9 @@
 # InsightForge AI
 
+> **Live demo:** [insightforge-ai-zj9x.onrender.com](https://insightforge-ai-zj9x.onrender.com) · **Repository:** [OlehDatsyk/insightforge-ai](https://github.com/OlehDatsyk/insightforge-ai)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 **An agentic, multi-model AI research platform.** Give it a research question; it plans the
 research, searches the real web, collects and scores sources, cross-checks facts for
 conflicts, and synthesizes a structured, citable report - using OpenAI, Anthropic Claude,
