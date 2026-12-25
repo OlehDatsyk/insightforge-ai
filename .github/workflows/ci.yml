@@ -29,3 +29,10 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+
+      # CVE-2026-137940 (Pillow, pulled in by reportlab) has no fixed release
+      # yet; drop the ignore once one exists.
+      - name: Audit dependencies for known vulnerabilities
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940

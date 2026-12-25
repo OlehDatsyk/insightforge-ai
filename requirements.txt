@@ -8,8 +8,8 @@ uvicorn[standard]==0.34.0
 jinja2==3.1.6
 
 # --- Settings & validation ---
-pydantic==2.10.5
-pydantic-settings==2.7.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
 
 # --- Database ---
 sqlalchemy==2.0.36
@@ -17,7 +17,7 @@ sqlalchemy==2.0.36
 # --- AI provider SDKs ---
 openai==1.59.6
 anthropic==0.42.0
-google-genai==0.5.0
+google-genai==3.12.0
 
 # --- Web search & HTTP ---
 httpx==0.28.1
@@ -27,7 +27,7 @@ lxml==6.1.0
 
 # --- Export formats ---
 markdown==3.11.5
-reportlab==4.2.5
+reportlab==5.2.0
 
 # --- Utilities ---
 python-dotenv==1.2.4
