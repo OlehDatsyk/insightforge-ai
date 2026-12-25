@@ -30,6 +30,7 @@ output contracts, a provider abstraction layer, and safety-bounded execution.
   - [Environment Setup](#environment-setup)
   - [API Keys](#api-keys)
   - [Running Locally](#running-locally)
+  - [Running Tests](#running-tests)
   - [GitHub Setup](#github-setup)
   - [Render Deployment](#render-deployment)
   - [Railway Deployment](#railway-deployment)
@@ -219,6 +220,16 @@ uvicorn app:app --reload --port 8000
 
 Open http://127.0.0.1:8000 in your browser. The interactive API docs are at
 http://127.0.0.1:8000/api/docs.
+
+## Running Tests
+
+The test suite (planner, providers and fallback, structured output, tools, models, API and an agent integration run) uses mocked AI providers, so it needs no API keys:
+
+```bash
+python -m pytest
+```
+
+CI runs it on every push and pull request.
 
 ## GitHub Setup
 
