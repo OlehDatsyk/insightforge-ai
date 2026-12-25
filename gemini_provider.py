@@ -24,6 +24,22 @@ from ai_provider import (
 logger = logging.getLogger("insightforge.provider.gemini")
 
 
+def _is_invalid_api_key(exc: Exception) -> bool:
+    """True if a Gemini ClientError means the API key itself was rejected.
+
+    Gemini answers a bad key with 400 INVALID_ARGUMENT (reason
+    API_KEY_INVALID) rather than 401/403, so the status code alone would
+    classify it as a retriable outage.
+    """
+    details = getattr(exc, "details", None)
+    error = details.get("error", {}) if isinstance(details, dict) else {}
+    for item in error.get("details", []) or []:
+        if isinstance(item, dict) and item.get("reason") == "API_KEY_INVALID":
+            return True
+    message = str(getattr(exc, "message", "") or error.get("message", "") or "")
+    return "API key not valid" in message
+
+
 class GeminiProvider(AIProvider):
     name = "gemini"
 
@@ -90,7 +106,7 @@ class GeminiProvider(AIProvider):
                 )
             except genai_errors.ClientError as exc:
                 status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
-                if status in (401, 403):
+                if status in (401, 403) or _is_invalid_api_key(exc):
                     raise ProviderAuthError("gemini", "Gemini authentication failed.") from exc
                 if status == 429:
                     raise ProviderRateLimitError("gemini", "Gemini rate limit or quota exceeded.") from exc
